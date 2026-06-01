@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishna Sahu | 3D Developer Portfolio</title>
+    <meta name="description" content="Portfolio of Krishna Sahu - Final Year B.Tech CSE | AI | Software Developer | Problem Solver. Exploring next-gen solutions with 3D UI, WebGL, and advanced algorithm designs.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Three.js Canvas Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Top Glow Overlay -->
+    <div class="ambient-glow" id="glow-1"></div>
+    <div class="ambient-glow" id="glow-2"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="bracket">[</span>
+            <span class="logo-text">K.SAHU</span>
+            <span class="bracket">]</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#hero" class="nav-link active" id="nav-hero">Home</a>
+            <a href="#about" class="nav-link" id="nav-about">About</a>
+            <a href="#skills" class="nav-link" id="nav-skills">Skills</a>
+            <a href="#projects" class="nav-link" id="nav-projects">Projects</a>
+            <a href="#timeline" class="nav-link" id="nav-timeline">Timeline</a>
+            <a href="#achievements" class="nav-link" id="nav-achievements">Achievements</a>
+            <a href="#contact" class="nav-link" id="nav-contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+            <a href="Krishna_Sahu_Resume.pdf" class="btn btn-primary btn-nav" download id="resume-download-nav">
+                <i class="fa-solid fa-download"></i> Resume
+            </a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Social Sidebar -->
+    <aside class="social-sidebar">
+        <div class="social-line"></div>
+        <a href="https://github.com/kris842905" target="_blank" class="social-icon" aria-label="GitHub" id="social-github"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/krishna-sahu-7a8a00292" target="_blank" class="social-icon" aria-label="LinkedIn" id="social-linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://leetcode.com/u/MPEC_2303490100053" target="_blank" class="social-icon" aria-label="Leetcode" id="social-leetcode"><i class="fa-solid fa-code"></i></a>
+        <a href="https://www.hackerrank.com/profile/ksahu842905" target="_blank" class="social-icon" aria-label="HackerRank" id="social-hackerrank"><i class="fa-brands fa-hackerrank"></i></a>
+        <div class="social-line"></div>
+    </aside>
+
+    <!-- Main Container -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section active-section">
+            <div class="hero-content">
+                <div class="cyber-badge" id="hero-badge">
+                    <span class="badge-dot"></span>
+                    <span class="badge-text">STATUS: LOOKING FOR OPPORTUNITIES</span>
+                </div>
+                <h1 class="hero-title" id="hero-title">
+                    <span class="gradient-text">KRISHNA SAHU</span>
+                </h1>
+                <h2 class="hero-subtitle" id="hero-subtitle">
+                    Final Year B.Tech CSE <span class="divider">|</span> AI <span class="divider">|</span> Software Development <span class="divider">|</span> Problem Solving
+                </h2>
+                <p class="hero-description">
+                    Developing intelligent algorithms and interactive frontends. Designing cloud-ready software solutions with premium visual standards.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary" id="hero-view-projects">
+                        <span>Explore Projects</span> <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="Krishna_Sahu_Resume.pdf" class="btn btn-secondary" download id="resume-download-hero">
+                        <i class="fa-solid fa-cloud-arrow-down"></i> Download CV
+                    </a>
+                </div>
+            </div>
+            <div class="scroll-indicator" id="scroll-indicator">
+                <span class="mouse-icon"><span class="mouse-wheel"></span></span>
+                <span class="scroll-text">SCROLL TO DISCOVER</span>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">[ 01. INTRO ]</span>
+                <h2 class="section-title">About Me</h2>
+                <div class="header-line"></div>
+            </div>
+            <div class="about-container">
+                <div class="about-grid">
+                    <!-- Left: Metrics Dashboard -->
+                    <div class="about-dashboard glass-card" id="about-dashboard">
+                        <div class="card-border"></div>
+                        <div class="dashboard-header">
+                            <span class="terminal-dot red"></span>
+                            <span class="terminal-dot yellow"></span>
+                            <span class="terminal-dot green"></span>
+                            <span class="terminal-title">system_diagnostics.sh</span>
+                        </div>
+                        <div class="dashboard-grid">
+                            <div class="diag-stat">
+                                <span class="diag-num" id="stat-problems">400+</span>
+                                <span class="diag-label">DSA Solved</span>
+                            </div>
+                            <div class="diag-stat">
+                                <span class="diag-num" id="stat-cgpa">8.4+</span>
+                                <span class="diag-label">B.Tech CGPA</span>
+                            </div>
+                            <div class="diag-stat">
+                                <span class="diag-num" id="stat-projects">5+</span>
+                                <span class="diag-label">Apps Built</span>
+                            </div>
+                            <div class="diag-stat">
+                                <span class="diag-num" id="stat-commits">100+</span>
+                                <span class="diag-label">GitHub Commits</span>
+                            </div>
+                        </div>
+                        <div class="dashboard-footer">
+                            <span class="diag-ping"><span class="ping-wave"></span></span>
+                            <span class="diag-footer-text">Core Processor: Active (Stable)</span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Text details -->
+                    <div class="about-details">
+                        <h3 class="about-heading">Engineering digital products and intelligence models.</h3>
+                        <p class="about-text">
+                            I am a final-year Computer Science & Engineering student with a deep passion for building high-performance software. My academic studies combined with hands-on projects have given me solid expertise in Artificial Intelligence, Machine Learning, and Full-Stack Engineering.
+                        </p>
+                        <p class="about-text">
+                            My core expertise lies in designing robust backend systems, interactive 3D frontend visualizers, and implementing statistical learning algorithms. I excel at converting complex system designs and mathematical logic into clean, production-grade applications.
+                        </p>
+                        
+                        <div class="key-strengths">
+                            <div class="strength-item">
+                                <i class="fa-solid fa-brain strength-icon"></i>
+                                <div>
+                                    <h4 class="strength-title">Algorithmic Architectures</h4>
+                                    <p class="strength-desc">Deep comprehension of data structures and efficient sorting/pathfinding mechanics.</p>
+                                </div>
+                            </div>
+                            <div class="strength-item">
+                                <i class="fa-solid fa-cubes strength-icon"></i>
+                                <div>
+                                    <h4 class="strength-title">Full Stack Synergy</h4>
+                                    <p class="strength-desc">Delivering interactive user journeys backed by modular and secure service endpoints.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills-section">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">[ 02. COMPETENCE ]</span>
+                <h2 class="section-title">Technical Expertise</h2>
+                <div class="header-line"></div>
+            </div>
+            
+            <div class="skills-tabs">
+                <button class="tab-btn active" data-tab="all" id="tab-all">All Fields</button>
+                <button class="tab-btn" data-tab="languages" id="tab-languages">Languages</button>
+                <button class="tab-btn" data-tab="ai" id="tab-ai">AI & ML</button>
+                <button class="tab-btn" data-tab="web" id="tab-web">Web / Fullstack</button>
+                <button class="tab-btn" data-tab="tools" id="tab-tools">Tools & DB</button>
+            </div>
+
+            <div class="skills-3d-grid" id="skills-grid">
+                <!-- Langs -->
+                <div class="skill-card glass-card" data-category="languages" id="skill-cpp">
+                    <div class="skill-glow" style="background: var(--neon-cyan);"></div>
+                    <div class="skill-icon"><i class="fa-solid fa-microchip"></i></div>
+                    <h3 class="skill-title">C++</h3>
+                    <p class="skill-desc">OOPs, Standard Template Library (STL), and advanced problem solving.</p>
+                    <div class="skill-level"><span class="level-fill" style="width: 90%;"></span></div>
+                </div>
+                <div class="skill-card glass-card" data-category="languages" id="skill-python">
+                    <div class="skill-glow" style="background: var(--neon-purple);"></div>
+                    <div class="skill-icon"><i class="fa-brands fa-python"></i></div>
+                    <h3 class="skill-title">Python</h3>
+                    <p class="skill-desc">Scientific computing, scripts, training ML models, and API scrapers.</p>
+                    <div class="skill-level"><span class="level-fill" style="width: 85%;"></span></div>
+                </div>
+                <div class="skill-card glass-card" data-category="languages" id="skill-java">
+                    <div class="skill-glow" style="background: var(--neon-pink);"></div>
+                    <div class="skill-icon"><i class="fa-brands fa-java"></i></div>
+                    <h3 class="skill-title">Java</h3>
+                    <p class="skill-desc">Enterprise designs, robust structures, and database mapping.</p>
+                    <div class="skill-level"><span class="level-fill" style="width: 80%;"></span></div>
+                </div>
+                <div class="skill-card glass-card" data-category="languages" id="skill-js">
+                    <div class="skill-glow" style="background: var(--neon-cyan);"></div>
+                    <div class="skill-icon"><i class="fa-brands fa-square-js"></i></div>
+                    <h3 class="skill-title">JavaScript</h3>
+                    <p class="skill-desc">Asynchronous features, ES6 implementations, and WebGL animation scripts.</p>
+                    <div class="skill-level"><span class="level-fill" style="width: 88%;"></span></div>
+                </div>
+
+                <!-- AI -->
+                <div class="skill-card glass-card" data-category="ai" id="skill-tf">
+                    <div class="skill-glow" style="background: var(--neon-purple);"></div>
+                    <div class="skill-icon"><i class="fa-solid fa-network-wired"></i></div>
+                    <h3 class="skill-title">TensorFlow / Keras</h3>
+                    <p class="skill-desc">Building CNN architectures, RNN setups, and deep neural nets.</p>
+                    <div class="skill-level"><span class="level-fill" style="width: 80%;"></span></div>
+                </div>
+                <div class="skill-card glass-card" data-category="ai" id="skill-pytorch">
+                    <div class="skill-glow" style="background: var(--neon-pink);"></div>
+                    <div class="skill-icon"><i class="fa-solid fa-brain"></i></div>
+                    <h3 class="skill-title">PyTorch</h3>
+                    <p class="skill-desc">Deep model customization, training matrices, and custom loss functions.</p>
+                    <div class="skill-level"><span class="level-fill" style="width: 75%;"></span></div>
+                </div>
+                <div class="skill-card glass-card" data-category="ai" id="skill-ml">
+                    <div class="skill-glow" style="background: var(--neon-cyan);"></div>
+                    <div class="skill-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3 class="skill-title">Scikit-Learn & ML</h3>
+                    <p class="skill-desc">Regression models, clustering algorithms, and model optimization.</p>
+                    <div class="skill-level"><span class="level-fill" style="width: 85%;"></span></div>
+                </div>
+                <div class="skill-card glass-card" data-category="ai" id="skill-nlp">
+                    <div class="skill-glow" style="background: var(--neon-purple);"></div>
+                    <div class="skill-icon"><i class="fa-solid fa-comments"></i></div>
+                    <h3 class="skill-title">NLP & Deep Learning</h3>
+                    <p class="skill-desc">Transformers, sentiment analysis, text parsing, and embeddings.</p>
+                    <div class="skill-level"><span class="level-fill" style="width: 78%;"></span></div>
+                </div>
+
+                <!-- Web -->
+                <div class="skill-card glass-card" data-category="web" id="skill-react">
+                    <div class="skill-glow" style="background: var(--neon-pink);"></div>
+                    <div class="skill-icon"><i class="fa-brands fa-react"></i></div>
+                    <h3 class="skill-title">React.js</h3>
+                    <p class="skill-desc">State structures, hooks, custom components, and speed rendering.</p>
+                    <div class="skill-level"><span class="level-fill" style="width: 85%;"></span></div>
+                </div>
+                <div class="skill-card glass-card" data-category="web" id="skill-node">
+                    <div class="skill-glow" style="background: var(--neon-cyan);"></div>
+                    <div class="skill-icon"><i class="fa-brands fa-node-js"></i></div>
+                    <h3 class="skill-title">Node & Express</h3>
+                    <p class="skill-desc">Creating scalable REST API designs and session authorization flows.</p>
+                    <div class="skill-level"><span class="level-fill" style="width: 82%;"></span></div>
+                </div>
+                <div class="skill-card glass-card" data-category="web" id="skill-webstack">
+                    <div class="skill-glow" style="background: var(--neon-purple);"></div>
+                    <div class="skill-icon"><i class="fa-solid fa-code-branch"></i></div>
+                    <h3 class="skill-title">HTML5 / CSS3</h3>
+                    <p class="skill-desc">Responsive layouts, Flexbox/Grid systems, and hardware animations.</p>
+                    <div class="skill-level"><span class="level-fill" style="width: 92%;"></span></div>
+                </div>
+
+                <!-- Tools -->
+                <div class="skill-card glass-card" data-category="tools" id="skill-git">
+                    <div class="skill-glow" style="background: var(--neon-pink);"></div>
+                    <div class="skill-icon"><i class="fa-brands fa-git-alt"></i></div>
+                    <h3 class="skill-title">Git & GitHub</h3>
+                    <p class="skill-desc">Version tracking, staging management, and code contributions.</p>
+                    <div class="skill-level"><span class="level-fill" style="width: 88%;"></span></div>
+                </div>
+                <div class="skill-card glass-card" data-category="tools" id="skill-sql">
+                    <div class="skill-glow" style="background: var(--neon-cyan);"></div>
+                    <div class="skill-icon"><i class="fa-solid fa-database"></i></div>
+                    <h3 class="skill-title">SQL & Relational DBs</h3>
+                    <p class="skill-desc">Writing stored queries, tuning join performance, and normalizations.</p>
+                    <div class="skill-level"><span class="level-fill" style="width: 80%;"></span></div>
+                </div>
+                <div class="skill-card glass-card" data-category="tools" id="skill-mongo">
+                    <div class="skill-glow" style="background: var(--neon-purple);"></div>
+                    <div class="skill-icon"><i class="fa-solid fa-leaf"></i></div>
+                    <h3 class="skill-title">MongoDB</h3>
+                    <p class="skill-desc">Structuring flexible schemas, data clusters, and aggregate streams.</p>
+                    <div class="skill-level"><span class="level-fill" style="width: 78%;"></span></div>
+                </div>
+                <div class="skill-card glass-card" data-category="tools" id="skill-docker">
+                    <div class="skill-glow" style="background: var(--neon-pink);"></div>
+                    <div class="skill-icon"><i class="fa-brands fa-docker"></i></div>
+                    <h3 class="skill-title">Docker</h3>
+                    <p class="skill-desc">Containerization setups, configuration scripting, and deployment setups.</p>
+                    <div class="skill-level"><span class="level-fill" style="width: 70%;"></span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects-section">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">[ 03. INVENTIONS ]</span>
+                <h2 class="section-title">Featured Projects</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <div class="projects-container">
+                <!-- Project 1: AI Interview Prep Platform -->
+                <article class="project-card glass-card animate-on-scroll delay-1" id="project-interview-prep">
+                    <div class="project-img-wrapper">
+                        <div class="project-img-placeholder" style="background: linear-gradient(135deg, rgba(178, 36, 239, 0.2), rgba(0, 242, 254, 0.2));">
+                            <i class="fa-solid fa-robot project-icon-bg"></i>
+                            <div class="project-pulse"></div>
+                        </div>
+                        <span class="project-status-tag active">SYSTEM ACTIVE</span>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-category">AI / Full-Stack</span>
+                        <h3 class="project-title">AI Powered Interview Preparation Platform</h3>
+                        <ul class="project-bullet-list">
+                            <li>Developed an interactive web-based technical mock interview simulator.</li>
+                            <li>Integrated advanced NLP models to evaluate user text/speech responses and provide real-time diagnostic performance ratings.</li>
+                        </ul>
+                        <div class="project-tech-tags">
+                            <span class="tech-tag">NLP</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">NodeJS</span>
+                            <span class="tech-tag">Express</span>
+                            <span class="tech-tag">HuggingFace</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/kris842905" target="_blank" class="project-link" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i> Source</a>
+                            <a href="https://github.com/kris842905" target="_blank" class="project-link" aria-label="Live Demo"><i class="fa-solid fa-up-right-from-square"></i> Live Demo</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2: Real-time Fitness Website -->
+                <article class="project-card glass-card animate-on-scroll delay-2" id="project-fitness-website">
+                    <div class="project-img-wrapper">
+                        <div class="project-img-placeholder" style="background: linear-gradient(135deg, rgba(255, 0, 127, 0.2), rgba(178, 36, 239, 0.2));">
+                            <i class="fa-solid fa-dumbbell project-icon-bg"></i>
+                        </div>
+                        <span class="project-status-tag active">SYSTEM ACTIVE</span>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-category">Computer Vision / Web</span>
+                        <h3 class="project-title">Real-Time Fitness Exercises Website</h3>
+                        <ul class="project-bullet-list">
+                            <li>Developed a fitness platform with real-time exercise tracking using camera (MediaPipe pose detection).</li>
+                            <li>Executed live workout timers and BMI calculator.</li>
+                        </ul>
+                        <div class="project-tech-tags">
+                            <span class="tech-tag">MediaPipe</span>
+                            <span class="tech-tag">Vanilla JS</span>
+                            <span class="tech-tag">WebGL</span>
+                            <span class="tech-tag">HTML5 Camera</span>
+                            <span class="tech-tag">CSS3 Grid</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/kris842905" target="_blank" class="project-link" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i> Source</a>
+                            <a href="https://github.com/kris842905" target="_blank" class="project-link" aria-label="Live Demo"><i class="fa-solid fa-up-right-from-square"></i> Live Demo</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3: Job Portal -->
+                <article class="project-card glass-card animate-on-scroll delay-3" id="project-job-portal">
+                    <div class="project-img-wrapper">
+                        <div class="project-img-placeholder" style="background: linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(255, 0, 127, 0.2));">
+                            <i class="fa-solid fa-briefcase project-icon-bg"></i>
+                        </div>
+                        <span class="project-status-tag active">SYSTEM ACTIVE</span>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-category">Full-Stack Development</span>
+                        <h3 class="project-title">Job Portal Application</h3>
+                        <ul class="project-bullet-list">
+                            <li>Designed and engineered a full-stack recruitment portal enabling candidates to build profiles and search/apply for jobs.</li>
+                            <li>Built complex employer panel interfaces to publish job requirements and track applicant statuses.</li>
+                        </ul>
+                        <div class="project-tech-tags">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Express</span>
+                            <span class="tech-tag">MongoDB</span>
+                            <span class="tech-tag">JWT Auth</span>
+                            <span class="tech-tag">NodeJS</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/kris842905" target="_blank" class="project-link" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i> Source</a>
+                            <a href="https://github.com/kris842905" target="_blank" class="project-link" aria-label="Live Demo"><i class="fa-solid fa-up-right-from-square"></i> Live Demo</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 4: Voice Translator Application -->
+                <article class="project-card glass-card animate-on-scroll delay-1" id="project-voice-translator">
+                    <div class="project-img-wrapper">
+                        <div class="project-img-placeholder" style="background: linear-gradient(135deg, rgba(178, 36, 239, 0.2), rgba(0, 242, 254, 0.2));">
+                            <i class="fa-solid fa-microphone-lines project-icon-bg"></i>
+                        </div>
+                        <span class="project-status-tag active">SYSTEM ACTIVE</span>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-category">AI / Speech Processing</span>
+                        <h3 class="project-title">Voice Translator Application</h3>
+                        <ul class="project-bullet-list">
+                            <li>Enforced speech-to-text using Python libraries & Integrated language translation API for multi-language support.</li>
+                            <li>Optimized processing speed for near real-time translation.</li>
+                        </ul>
+                        <div class="project-tech-tags">
+                            <span class="tech-tag">Python Speech</span>
+                            <span class="tech-tag">Translation API</span>
+                            <span class="tech-tag">Web API</span>
+                            <span class="tech-tag">Audio Stream</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/kris842905" target="_blank" class="project-link" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i> Source</a>
+                            <a href="https://github.com/kris842905" target="_blank" class="project-link" aria-label="Live Demo"><i class="fa-solid fa-up-right-from-square"></i> Live Demo</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 5: Weather Forecasting System -->
+                <article class="project-card glass-card animate-on-scroll delay-2" id="project-weather-system">
+                    <div class="project-img-wrapper">
+                        <div class="project-img-placeholder" style="background: linear-gradient(135deg, rgba(255, 0, 127, 0.2), rgba(178, 36, 239, 0.2));">
+                            <i class="fa-solid fa-cloud-sun-rain project-icon-bg"></i>
+                        </div>
+                        <span class="project-status-tag active">SYSTEM ACTIVE</span>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-category">Web Service API Integration</span>
+                        <h3 class="project-title">Weather Forecasting System (Advanced)</h3>
+                        <ul class="project-bullet-list">
+                            <li>Built a weather forecasting application using real-time API data & Displayed temperature, humidity, and wind speed with data analysis & current updates in real time.</li>
+                            <li>Implemented basic trend prediction using historical data.</li>
+                        </ul>
+                        <div class="project-tech-tags">
+                            <span class="tech-tag">OpenWeather API</span>
+                            <span class="tech-tag">LeafletJS</span>
+                            <span class="tech-tag">ChartJS</span>
+                            <span class="tech-tag">Fetch API</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/kris842905" target="_blank" class="project-link" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i> Source</a>
+                            <a href="https://github.com/kris842905" target="_blank" class="project-link" aria-label="Live Demo"><i class="fa-solid fa-up-right-from-square"></i> Live Demo</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Certifications Timeline Section -->
+        <section id="timeline" class="timeline-section">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">[ 04. MILESTONES ]</span>
+                <h2 class="section-title">Certifications & Timeline</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <div class="timeline-container">
+                <div class="timeline-spine"></div>
+                
+                <div class="timeline-items">
+                    <!-- Item 1 -->
+                    <div class="timeline-item left-item" id="time-item-1">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-card animate-on-scroll slide-left">
+                            <span class="timeline-date">AUGUST 2023 - AUGUST 2027</span>
+                            <h3 class="timeline-title">B.Tech in Computer Science</h3>
+                            <h4 class="timeline-subtitle">Dr. A.P.J. Abdul Kalam Technical University (Lucknow)</h4>
+                            <p class="timeline-desc">Acquiring foundational computer engineering concepts (OS, DBMS, Computer Networks, COA, and advanced Data Structures & Algorithms). Maintained an overall academic standing of 8.4/10 CGPA.</p>
+                            <span class="timeline-tag">Education Milestone</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="timeline-item right-item" id="time-item-2">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-card animate-on-scroll slide-right">
+                            <span class="timeline-date">ORACLE & IBM CREDENTIALS</span>
+                            <h3 class="timeline-title">Oracle & IBM Professional Certifications</h3>
+                            <ul class="project-bullet-list" style="margin-left: 0; padding-left: 15px; margin-top: 8px;">
+                                <li style="font-size: 0.8rem; margin-bottom: 4px;">Data Science Professional – Oracle</li>
+                                <li style="font-size: 0.8rem; margin-bottom: 4px;">Generative AI Certification – Oracle</li>
+                                <li style="font-size: 0.8rem; margin-bottom: 4px;">Cyber Security Specialist – IBM</li>
+                                <li style="font-size: 0.8rem; margin-bottom: 4px;">Artificial Intelligence – IBM</li>
+                                <li style="font-size: 0.8rem; margin-bottom: 4px;">Data Visualization with Python – IBM</li>
+                            </ul>
+                            <span class="timeline-tag">Industry Certs</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="timeline-item left-item" id="time-item-3">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-card animate-on-scroll slide-left">
+                            <span class="timeline-date">NPTEL & GOOGLE ALIGNMENT</span>
+                            <h3 class="timeline-title">NPTEL & Google Analytics</h3>
+                            <ul class="project-bullet-list" style="margin-left: 0; padding-left: 15px; margin-top: 8px;">
+                                <li style="font-size: 0.8rem; margin-bottom: 4px;">Introduction to Machine Learning – NPTEL</li>
+                                <li style="font-size: 0.8rem; margin-bottom: 4px;">Mobile Virtual Reality & Artificial Intelligence – NPTEL</li>
+                                <li style="font-size: 0.8rem; margin-bottom: 4px;">Big Data Computing – NPTEL</li>
+                                <li style="font-size: 0.8rem; margin-bottom: 4px;">Google Analytics Certification – Google</li>
+                            </ul>
+                            <span class="timeline-tag">Academic Certs</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="timeline-item right-item" id="time-item-4">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-card animate-on-scroll slide-right">
+                            <span class="timeline-date">PROBLEM SOLVING LANDMARKS</span>
+                            <h3 class="timeline-title">GATE & HackerRank Badges</h3>
+                            <ul class="project-bullet-list" style="margin-left: 0; padding-left: 15px; margin-top: 8px;">
+                                <li style="font-size: 0.8rem; margin-bottom: 4px;">GATE Self-Paced Test Series (SET/GO) – GeeksforGeeks</li>
+                                <li style="font-size: 0.8rem; margin-bottom: 4px;">SQL (Advanced) Certification – HackerRank</li>
+                                <li style="font-size: 0.8rem; margin-bottom: 4px;">Problem Solving Certification – HackerRank</li>
+                            </ul>
+                            <span class="timeline-tag">Core Competence</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements" class="achievements-section">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">[ 05. ACCOLADES ]</span>
+                <h2 class="section-title">Key Achievements</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <div class="achievements-grid">
+                <!-- Badge 1: SIH -->
+                <div class="achievement-card glass-card animate-on-scroll delay-1" id="achievement-sih">
+                    <div class="achievement-icon-wrapper">
+                        <i class="fa-solid fa-trophy achievement-icon"></i>
+                    </div>
+                    <h3 class="achievement-title">Smart India Hackathon</h3>
+                    <p class="achievement-desc">Secured 2nd Rank in the College-Level Screening Round for the prestigious Smart India Hackathon (SIH), proposing next-generation solutions.</p>
+                    <span class="achievement-stat">Rank 2 (College Round)</span>
+                </div>
+
+                <!-- Badge 2: Code-O-Fiesta -->
+                <div class="achievement-card glass-card animate-on-scroll delay-2" id="achievement-codeofiesta">
+                    <div class="achievement-icon-wrapper">
+                        <i class="fa-solid fa-laptop-code achievement-icon"></i>
+                    </div>
+                    <h3 class="achievement-title">Code-O-Fiesta 2.0</h3>
+                    <p class="achievement-desc">Cleared Round 1 of the Code-O-Fiesta 2.0 coding competition, solving complex algorithmic challenges under tight timelines.</p>
+                    <span class="achievement-stat">Round 1 Cleared</span>
+                </div>
+
+                <!-- Badge 3: Problem Solving -->
+                <div class="achievement-card glass-card animate-on-scroll delay-3" id="achievement-problemsolving">
+                    <div class="achievement-icon-wrapper">
+                        <i class="fa-brands fa-hackerrank achievement-icon"></i>
+                    </div>
+                    <h3 class="achievement-title">HackerRank Certifications</h3>
+                    <p class="achievement-desc">Certified in SQL (Advanced) and Problem Solving from HackerRank, showcasing high capability in data queries and software logic.</p>
+                    <span class="achievement-stat">Certified Advanced</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">[ 06. CONNECT ]</span>
+                <h2 class="section-title">Initiate Contact</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-grid">
+                    <!-- Left info details -->
+                    <div class="contact-info-panel glass-card animate-on-scroll slide-left" id="contact-info">
+                        <div class="panel-scanner"></div>
+                        <h3 class="contact-panel-title">Holographic Network</h3>
+                        <p class="contact-panel-desc">Reach out for collaborations, enterprise positions, AI models buildouts, or full-stack software development projects.</p>
+                        
+                        <div class="contact-meta-list">
+                            <div class="meta-item">
+                                <i class="fa-solid fa-envelope meta-icon"></i>
+                                <div>
+                                    <span class="meta-label">TRANSMISSION CHANNEL</span>
+                                    <a href="mailto:ksahu842905@gmail.com" class="meta-val">ksahu842905@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fa-solid fa-phone meta-icon"></i>
+                                <div>
+                                    <span class="meta-label">DIRECT VECTOR PHONE</span>
+                                    <a href="tel:+918429053434" class="meta-val">+91-8429053434</a>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fa-solid fa-location-dot meta-icon"></i>
+                                <div>
+                                    <span class="meta-label">GEOGRAPHIC VECTOR</span>
+                                    <span class="meta-val">India (UTC +5:30)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="terminal-stats">
+                            <div class="term-row"><span class="term-lbl">Port Status:</span> <span class="term-val val-green">Listening (8080)</span></div>
+                            <div class="term-row"><span class="term-lbl">Secure Encryption:</span> <span class="term-val">TLS 1.3 Active</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Right contact form -->
+                    <div class="contact-form-panel glass-card animate-on-scroll slide-right" id="contact-form-card">
+                        <form id="portfolio-contact-form" class="cyber-form" onsubmit="event.preventDefault();">
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <input type="text" id="contact-name" name="name" required placeholder=" " class="cyber-input">
+                                    <label for="contact-name" class="cyber-label"><span class="lbl-num">01.</span> Identification (Name)</label>
+                                    <div class="input-glow"></div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <input type="email" id="contact-email" name="email" required placeholder=" " class="cyber-input">
+                                    <label for="contact-email" class="cyber-label"><span class="lbl-num">02.</span> Digital Address (Email)</label>
+                                    <div class="input-glow"></div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <textarea id="contact-message" name="message" required placeholder=" " rows="4" class="cyber-input"></textarea>
+                                    <label for="contact-message" class="cyber-label"><span class="lbl-num">03.</span> Transmission Message</label>
+                                    <div class="input-glow"></div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-submit" id="btn-send-message">
+                                <span>Broadcast Transmission</span> <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                            <div class="form-response-msg" id="form-response"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <span class="copyright-tag">&copy; 2026 Krishna Sahu. All assets encrypted.</span>
+            </div>
+            <div class="footer-right">
+                <span class="system-time" id="system-time">GMT TIME: 00:00:00</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Three.js (WebGL particles background library) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- GSAP for scroll triggered premium animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Custom JavaScript files -->
+    <script src="three-bg.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
